@@ -100,3 +100,15 @@ Se repiten los pasos 2 a 6 hasta que:
 
 * Se encuentre una solución (`fitness = 0`), o
 * Se alcance un número máximo de generaciones.
+
+---
+
+### Generalización: N Reinas en un Tablero M x M (`mn-queens.py`)
+
+La versión `mn-queens.py` adapta el algoritmo para el caso general donde el número de reinas (N) puede ser diferente a las dimensiones del tablero (M). Esto requiere cambios fundamentales en la lógica del algoritmo:
+
+*   **Representación del Cromosoma:** Se abandona la permutación. Ahora, un cromosoma es una lista de `N` enteros, donde cada entero representa la columna de una reina en una fila específica. Esto es más flexible y permite que `N` y `M` sean distintos.
+
+*   **Función de Fitness:** Debido a que la nueva representación no previene que varias reinas se coloquen en la misma columna, la función de fitness se actualiza para detectar y penalizar explícitamente tanto los conflictos de columna como los diagonales.
+
+*   **Operadores Genéticos (Cruce y Mutación):** Ya no se necesitan los operadores especializados para permutaciones (como OX Crossover o Swap Mutation). Se utilizan operadores más genéricos y estándar, como el cruce de un solo punto y la mutación que cambia el valor de un gen (la columna de una reina) por uno nuevo y aleatorio.

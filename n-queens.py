@@ -91,4 +91,4 @@ def evolutionary_algorithm(n=8, mu=50, lam=100, generations=1000, mutation_rate=
 
 if __name__ == "__main__":
     n = int(input("Número de reinas: "))
-    solution = evolutionary_algorithm(n=n, mu=50, lam=100, generations=2000, mutation_rate=0.3)
+    solution = evolutionary_algorithm(n=n, mu=10, lam=50, generations=1000, mutation_rate=0.3)
